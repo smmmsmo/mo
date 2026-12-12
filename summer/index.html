@@ -11,35 +11,41 @@
 <link rel="icon" href="../icon.svg?v=2" type="image/svg+xml">
 <link rel="alternate icon" href="../icon.png?v=2" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Righteous&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Righteous&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Righteous&display=swap"></noscript>
 <style>
-:root{color-scheme:light dark;
---sky1:light-dark(#0c9fdb,#0d1c4d);--sky2:light-dark(#c9f5ea,#e27a62);
---far:light-dark(#a5dfc6,#7d4863);--mid:light-dark(#62c79c,#41355c);
---rock:light-dark(#1f8f63,#1b4152);--rock2:light-dark(#146b4b,#122e3f);
---snow:light-dark(#fff1c9,#ffd3a8);--shade:light-dark(#f5c573,#cf8f86);
---ring:light-dark(#ff7a1a,#fff3cf);--core:light-dark(#ffe14d,#8f5360);--ray:light-dark(#ffffff4d,#ffffff12);
---slope:light-dark(#2f9f64,#0f3c43);--pine:light-dark(#137050,#08272f);
---cloud:light-dark(#ffffffe6,#c9738599);--star:light-dark(transparent,#fff);
---base:light-dark(#ffe2a1,#efbd8e);--ink:#14234a;--wire:light-dark(#fffaf0,#ffd9b0);--pane:light-dark(#fffaf0,#ffe9a8);
---crater:light-dark(#ff7a1a,#e8d59c);--aura:light-dark(#4dffc300,#5dffcf85);--aurb:light-dark(#ff8fd000,#c07bff80);--bird:light-dark(#fffaf0,#0b1a3a);--glow:light-dark(#ffe9a800,#ffd76ab3);--win:light-dark(#bfe6ee,#ffd76a);--smoke:light-dark(#ffffffcc,#e0a8a080);
---sea1:light-dark(#4fdcd8,#34618f);--sea2:light-dark(#0b8bbd,#0f2450);--road:light-dark(#6d728a,#38385a);--bank:light-dark(#fff6df,#d9a58f);--sand:light-dark(#ffdf98,#a8776f);--foam:light-dark(#ffffffe6,#ffe0c6a6);--glint:light-dark(#ffd24d,#fff3cf);--beam:light-dark(#ffe9a800,#ffe9a88c)}
+:root{--vh:1vh;color-scheme:light dark;
+--sky1:#0c9fdb;--sky2:#c9f5ea;
+--far:#a5dfc6;--mid:#62c79c;
+--rock:#1f8f63;--rock2:#146b4b;
+--snow:#fff1c9;--shade:#f5c573;
+--ring:#ff7a1a;--core:#ffe14d;--ray:#ffffff4d;
+--slope:#2f9f64;--pine:#137050;
+--cloud:#ffffffe6;--star:transparent;
+--base:#ffe2a1;--ink:#14234a;--wire:#fffaf0;--pane:#fffaf0;
+--crater:#ff7a1a;--aura:#4dffc300;--aurb:#ff8fd000;--bird:#fffaf0;--glow:#ffe9a800;--win:#bfe6ee;--smoke:#ffffffcc;
+--sea1:#4fdcd8;--sea2:#0b8bbd;--road:#6d728a;--bank:#fff6df;--sand:#ffdf98;--foam:#ffffffe6;--glint:#ffd24d;--beam:#ffe9a800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky1:#0d1c4d;--sky2:#e27a62;--far:#7d4863;--mid:#41355c;--rock:#1b4152;--rock2:#122e3f;--snow:#ffd3a8;--shade:#cf8f86;--ring:#fff3cf;--core:#8f5360;--ray:#ffffff12;--slope:#0f3c43;--pine:#08272f;--cloud:#c9738599;--star:#fff;--base:#efbd8e;--wire:#ffd9b0;--pane:#ffe9a8;--crater:#e8d59c;--aura:#5dffcf85;--aurb:#c07bff80;--bird:#0b1a3a;--glow:#ffd76ab3;--win:#ffd76a;--smoke:#e0a8a080;--sea1:#34618f;--sea2:#0f2450;--road:#38385a;--bank:#d9a58f;--sand:#a8776f;--foam:#ffe0c6a6;--glint:#fff3cf;--beam:#ffe9a88c}}
+:root[data-theme=dark]{--sky1:#0d1c4d;--sky2:#e27a62;--far:#7d4863;--mid:#41355c;--rock:#1b4152;--rock2:#122e3f;--snow:#ffd3a8;--shade:#cf8f86;--ring:#fff3cf;--core:#8f5360;--ray:#ffffff12;--slope:#0f3c43;--pine:#08272f;--cloud:#c9738599;--star:#fff;--base:#efbd8e;--wire:#ffd9b0;--pane:#ffe9a8;--crater:#e8d59c;--aura:#5dffcf85;--aurb:#c07bff80;--bird:#0b1a3a;--glow:#ffd76ab3;--win:#ffd76a;--smoke:#e0a8a080;--sea1:#34618f;--sea2:#0f2450;--road:#38385a;--bank:#d9a58f;--sand:#a8776f;--foam:#ffe0c6a6;--glint:#fff3cf;--beam:#ffe9a88c}
+@supports(height:1svh){:root{--vh:1svh}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+a,button,svg{touch-action:manipulation}
 html,body{height:100%}
 body{margin:0;background:var(--slope);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{min-height:100%;display:grid;grid-template-rows:minmax(clamp(168px,28svh,270px),1fr) auto auto;overflow:hidden}
+main{min-height:100%;display:grid;grid-template-rows:minmax(clamp(168px,calc(var(--vh)*28),270px),1fr) auto auto;overflow:hidden}
 svg{display:block}
 
 .art{position:relative;background:linear-gradient(var(--sky1),var(--sky2))}
 .art>*{position:absolute;pointer-events:none}
-.range{left:-2%;bottom:0;width:104%;height:62%;translate:calc(var(--px,0)*-8px) 0}
+.range{left:-2%;bottom:0;width:104%;height:62%;transform:translateX(calc(var(--px,0)*-8px))}
 .stars{inset:0;width:100%;height:100%;fill:var(--star)}
 .art>h1{width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.mo{left:50%;bottom:-14px;translate:calc(-50% + var(--px,0)*7px) calc(var(--py,0)*3px + 3px);width:min(94%,980px);height:min(100% - 4px,40svh);overflow:visible}
+.mo{left:50%;bottom:-14px;transform:translate(calc(-50% + var(--px,0)*7px),calc(var(--py,0)*3px + 3px));width:min(94%,980px);height:min(100% - 4px,calc(var(--vh)*40));overflow:visible}
 .cloud{fill:var(--cloud);width:clamp(90px,15vw,220px);animation:drift 26s ease-in-out infinite alternate}
 .c1{left:5%;top:14%}.c2{right:4%;top:44%;animation-duration:34s;animation-direction:alternate-reverse}
-.rays{inset:0;will-change:opacity;background:repeating-conic-gradient(from calc(var(--spin) - 5.5deg) at var(--sx,60%) var(--sy,50%),var(--ray) 0 11deg,transparent 11.15deg 25.6deg,var(--ray) 25.714deg);animation:turn 8.571s linear infinite;transition:opacity .4s}
+.rays{inset:0;will-change:opacity;background:repeating-conic-gradient(from calc(var(--spin,0deg) - 5.5deg) at var(--sx,60%) var(--sy,50%),var(--ray) 0 11deg,transparent 11.15deg 25.6deg,var(--ray) 25.714deg);animation:turn 8.571s linear infinite;transition:opacity .4s}
 .setting .rays{opacity:0}
 #sun,#peak{pointer-events:auto;cursor:pointer;outline:0}
 #sun{transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
@@ -50,7 +56,7 @@ svg{display:block}
 .aurora{inset:0 -4% auto;width:108%;height:88%}
 .aurora g{transform-box:fill-box;transform-origin:50% 100%;animation:veil 11s ease-in-out infinite alternate}
 .aurora g+g{animation-duration:15s;animation-direction:alternate-reverse}
-.stars circle:nth-child(3n){animation:wink 3.4s ease-in-out infinite alternate}.stars circle:nth-child(5n){animation:wink 5s -2s ease-in-out infinite alternate}
+#stars2{animation:wink 3.4s ease-in-out infinite alternate}
 .shoot{left:72%;top:8%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--star),transparent);rotate:-28deg;opacity:0;animation:shoot 11s 3s linear infinite}
 .shoot+.shoot{left:30%;top:4%;animation-delay:8.5s;animation-duration:17s}
 .bal{left:0;top:9%;width:clamp(44px,5.6vw,84px);transform:translateX(21vw);animation:fly 95s -19.800s linear infinite}
@@ -61,21 +67,21 @@ svg{display:block}
 #yeti{transform:translateY(190px);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 #yeti.out{transform:none}
 #yeti .arm2{transform-box:fill-box;transform-origin:20% 100%}#yeti.out .arm2{animation:wave .34s .5s ease-in-out 8 alternate}
-#yeti .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 3.6s infinite}
+#yeti .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}#yeti.out .lid{animation:blink 3.6s infinite}
 .flag{transform-origin:190px 22px;animation:flag .9s ease-in-out infinite alternate}
 
-.lift{position:relative;background:var(--slope);padding:clamp(24px,min(5vw,6svh),60px) 0 calc(3.3vw + clamp(24px,min(5vw,5svh),54px))}
-.edge{position:absolute;left:0;bottom:calc(100% - 3px);width:100%;height:clamp(30px,min(6vw,8svh),78px);overflow:visible}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:clamp(14px,3svh,26px);transform:skewY(-3deg)}
+.lift{position:relative;background:var(--slope);padding:clamp(24px,min(5vw,calc(var(--vh)*6)),60px) 0 calc(3.3vw + clamp(24px,min(5vw,calc(var(--vh)*5)),54px))}
+.edge{position:absolute;left:0;bottom:calc(100% - 3px);width:100%;height:clamp(30px,min(6vw,calc(var(--vh)*8)),78px);overflow:visible}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:clamp(14px,calc(var(--vh)*3),26px);transform:skewY(-3deg)}
 li{margin-right:-1px;flex:1 1 130px;display:flex;justify-content:center;border-top:4px solid var(--wire)}
-.car{--b:#ff4d2e;--d:#c9321a;position:relative;width:clamp(100px,min(11vw,15.5svh),140px);margin-top:-11px;color:var(--ink);text-decoration:none;transform:skewY(3deg);border-radius:24px}
+.car{--b:#ff4d2e;--d:#c9321a;position:relative;width:clamp(100px,min(11vw,calc(var(--vh)*15.5)),140px);margin-top:-11px;color:var(--ink);text-decoration:none;transform:skewY(3deg);border-radius:24px}
 .car i{display:block;transform-origin:50% 6px;animation:sway 5s ease-in-out infinite alternate;font-style:normal}
 li:nth-child(even) i{animation-delay:-2.6s;animation-duration:6s}
-.arm{display:block;width:10px;height:clamp(22px,4svh,34px);margin:auto;background:var(--wire);border-radius:6px 6px 0 0;position:relative}
+.arm{display:block;width:10px;height:clamp(22px,calc(var(--vh)*4),34px);margin:auto;background:var(--wire);border-radius:6px 6px 0 0;position:relative}
 .arm::before{content:"";position:absolute;left:-12px;top:-2px;width:34px;height:15px;border-radius:8px;background:var(--wire);box-shadow:inset 0 -5px #0002}
 .cab{position:relative;display:block;padding:12px 10px 10px;border-radius:26px 26px 20px 20px;background:linear-gradient(90deg,var(--b) 76%,var(--d) 76%);box-shadow:inset 0 7px #ffffff59,0 10px 0 -2px var(--pine);transition:translate .2s}
-.pane{display:grid;place-items:center;height:clamp(46px,min(7vw,8.2svh),74px);border-radius:16px 16px 8px 8px;background:linear-gradient(115deg,transparent 58%,#ffffff80 58% 70%,transparent 70%) var(--pane)}
-.pane svg{width:clamp(28px,min(4vw,4.4svh),38px);fill:var(--ink);transition:scale .2s}
+.pane{display:grid;place-items:center;height:clamp(46px,min(7vw,calc(var(--vh)*8.2)),74px);border-radius:16px 16px 8px 8px;background:linear-gradient(115deg,transparent 58%,#ffffff80 58% 70%,transparent 70%) var(--pane)}
+.pane svg{width:clamp(28px,min(4vw,calc(var(--vh)*4.4)),38px);fill:var(--ink);transition:scale .2s}
 .name{display:block;font-size:clamp(14px,1.2vw + 9px,16px);margin-top:8px;padding:5px 4px;text-align:center;font-weight:700;border-radius:8px 8px 13px 13px;background:#fffaf0}
 li:nth-child(4n+2) .car{--b:#ffc22e;--d:#e39a10}li:nth-child(4n+3) .car{--b:#ff8fb0;--d:#e0668c}li:nth-child(4n+4) .car{--b:#2cc4b2;--d:#159686}
 .car:hover .cab,.car:focus-visible .cab{translate:0 5px}
@@ -83,9 +89,9 @@ li:nth-child(4n+2) .car{--b:#ffc22e;--d:#e39a10}li:nth-child(4n+3) .car{--b:#ff8
 :focus-visible{outline:4px solid #ffc22e;outline-offset:4px}
 
 #land{position:absolute;left:0;overflow:visible;pointer-events:none}
-#land .w{animation:lap 4.5s ease-in-out infinite alternate}#land .w2{animation-duration:6s;animation-direction:alternate-reverse}
-#land .foam{animation:foam 3.2s ease-in-out infinite alternate}
-#land .glint{transition:opacity .45s}.setting #land .glint{opacity:0}#land .glint path:nth-child(2n){animation:lap 2.4s ease-in-out infinite alternate}#land .glint path:nth-child(2n+1){animation:lap 3.1s ease-in-out infinite alternate-reverse}
+.sea{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;fill:none;stroke:var(--foam);stroke-linecap:round;animation:lap 4.5s ease-in-out infinite alternate}
+#wave2{animation-duration:6s;animation-direction:alternate-reverse}#foam{animation:foam 3.2s ease-in-out infinite alternate}
+#glint1,#glint2{stroke:var(--glint);transition:opacity .45s;animation-duration:2.6s}#glint2{animation-duration:3.1s;animation-direction:alternate-reverse}.setting #glint1,.setting #glint2{opacity:0}
 .go{position:absolute;left:0;top:0;overflow:visible;will-change:transform;cursor:pointer}
 #van .back,#van.away .front{display:none}#van.away .back{display:inline}
 #van .hop{transition:transform .18s}#van.beep .hop{transform:translateY(-7px) rotate(-5deg)}
@@ -104,7 +110,7 @@ li:nth-child(3n+2) .cab::before{--s:#12b5c9}li:nth-child(3n) .cab::before{--s:#f
 #snow{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 #ski{position:absolute;left:0;top:0;width:clamp(36px,3.3vw,50px);overflow:visible;cursor:pointer;z-index:2;will-change:transform}
 #ski .scarf{transform-origin:2px -31px;animation:flag .3s ease-in-out infinite alternate}
-.deco{position:absolute;bottom:clamp(10px,2.4svh,24px);overflow:visible}
+.deco{position:absolute;bottom:clamp(10px,calc(var(--vh)*2.4),24px);overflow:visible}
 #man{right:clamp(14px,9vw,190px);width:clamp(34px,5vw,74px);cursor:pointer;z-index:2}
 #trees{left:clamp(10px,7vw,150px);width:clamp(48px,9vw,140px);pointer-events:none}
 #trees g{transform-box:fill-box;transform-origin:50% 100%;animation:lean 4s ease-in-out infinite alternate}#trees g+g{animation-duration:5.4s;animation-delay:-2s}
@@ -113,15 +119,15 @@ li:nth-child(3n+2) .cab::before{--s:#12b5c9}li:nth-child(3n) .cab::before{--s:#f
 #flam{position:absolute;overflow:visible;cursor:pointer;transform:translate(-50%,-100%);animation:float 4s ease-in-out infinite alternate}
 #man .hat{transition:transform .5s cubic-bezier(.3,1.8,.5,1)}#man:hover .hat,#man.hi .hat{transform:translate(4px,-15px) rotate(14deg)}
 #man .stick{transform-origin:72px 94px;transition:transform .3s}#man:hover .stick,#man.hi .stick{transform:rotate(14deg)}
-footer{position:relative;background:var(--base);padding:4px 16px clamp(12px,2.4svh,22px);text-align:center}
+footer{position:relative;background:var(--base);padding:4px 16px clamp(12px,calc(var(--vh)*2.4),22px);text-align:center}
 footer .edge{height:clamp(22px,3.4vw,46px)}
 .hand,footer p{position:relative;z-index:1}
 .hand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px}
-.hand b{font:400 clamp(30px,min(4vw,4.8svh),42px)/1.1 Righteous,Figtree,sans-serif;user-select:all}
+.hand b{font:400 clamp(30px,min(4vw,calc(var(--vh)*4.8)),42px)/1.1 Righteous,Figtree,sans-serif;user-select:all}
 button{font:700 16px Figtree,system-ui,sans-serif;min-height:44px;min-width:124px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:#fffaf0;cursor:pointer}
 button:hover{background:#25407f}
 footer p{margin:4px 0 0;text-wrap:balance}
-@media(max-width:800px){li{flex-basis:30%}.car{width:clamp(104px,18svh,144px)}.pane{height:clamp(48px,8.6svh,72px)}}
+@media(max-width:800px){li{flex-basis:30%}.car{width:clamp(104px,calc(var(--vh)*18),144px)}.pane{height:clamp(48px,calc(var(--vh)*8.6),72px)}}
 @media(max-width:560px){.deco#man{right:5px;width:25px}.deco#trees{left:4px;width:58px}#ball{display:none}.car{width:26vw}.cab{padding:9px 6px 6px;border-radius:20px 20px 16px 16px}.pane{border-radius:12px 12px 6px 6px}.name{font-size:13px;padding:4px 0;margin-top:6px;border-radius:6px 6px 10px 10px}}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 @keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(36px)}}
@@ -149,13 +155,14 @@ footer p{margin:4px 0 0;text-wrap:balance}
 @keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:.9}100%{transform:translate(16px,-46px) scale(1.7);opacity:0}}
 @keyframes ride{from{translate:108vw 0}}
 @keyframes lean{from{transform:rotate(-1.3deg)}to{transform:rotate(1.6deg)}}
+.min *{animation:none!important;transition:none!important;will-change:auto!important}.min #yeti{transform:none}.min #snow,.min #dol{display:none}
 @media(prefers-reduced-motion:reduce){#yeti{transform:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <div class="art">
-  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <svg class="stars" id="stars" aria-hidden="true"></svg><svg class="stars" id="stars2" aria-hidden="true"></svg>
   <i class="shoot"></i><i class="shoot"></i>
   <svg class="range" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
     <path fill="var(--far)" d="M0 170Q60 120 110 135T230 60Q262 42 300 92T430 150Q500 120 560 130T760 90Q850 50 900 96T1030 60Q1080 26 1120 70T1200 110V300H0Z"/>
@@ -204,6 +211,11 @@ footer p{margin:4px 0 0;text-wrap:balance}
 <nav class="lift" aria-label="Social profiles">
   <svg class="edge" id="pines" preserveAspectRatio="none" aria-hidden="true"></svg>
   <svg id="land" aria-hidden="true"></svg>
+  <svg class="sea" id="foam" aria-hidden="true"></svg>
+  <svg class="sea" id="wave1" aria-hidden="true"></svg>
+  <svg class="sea" id="wave2" aria-hidden="true"></svg>
+  <svg class="sea" id="glint1" aria-hidden="true"></svg>
+  <svg class="sea" id="glint2" aria-hidden="true"></svg>
   <svg id="light" viewBox="0 0 60 104" aria-hidden="true">
     <defs><linearGradient id="ray"><stop stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></linearGradient></defs><g class="ray"><path fill="url(#ray)" d="M30 17L250-16V50Z"/></g>
     <path fill="#14234a" opacity=".85" d="M2 100q4-13 16-12 5-7 14-4 10-4 14 5 11 0 12 11-14 5-28 5t-28-5Z"/>
@@ -282,10 +294,17 @@ const $ = id => document.getElementById(id);
 
 $('cars').innerHTML = links.map(([n, u], i) => `<li><a class="car" style="animation-delay:${i * .1}s" href="${u}" target="_blank" rel="me noopener"><i><span class="arm"></span><span class="cab"><span class="pane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n] || ''}"/></svg></span><span class="name">${n}</span></span></i></a></li>`).join('');
 
-$('stars').innerHTML = Array.from({length: 60}, (_, i) => `<circle cx="${(i * 61.8) % 100}%" cy="${(i * 37.3) % 72}%" r="${1 + i % 3 * .5}"/>`).join('');
+const star = k => Array.from({length: 60}, (_, i) => i % 3 === 0 === k ? `<circle cx="${(i * 61.8) % 100}%" cy="${(i * 37.3) % 72}%" r="${1 + i % 3 * .5 + (k ? .6 : 0)}"/>` : '').join('');
+$('stars').innerHTML = star(false); $('stars2').innerHTML = star(true);
 
-const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Two modes. Full: everything moves. Still: the same poster without motion, for weak
+   devices, data saver and people who ask for reduced motion. */
+const nav = navigator, touch = matchMedia('(hover:none)').matches;
+const weak = () => { try { if (sessionStorage.getItem('still')) return true; } catch {} return (nav.deviceMemory || 8) <= 2 || (nav.hardwareConcurrency || 8) <= 2 || !!(nav.connection && nav.connection.saveData); };
+let still = matchMedia('(prefers-reduced-motion:reduce)').matches || weak();
+if (still) document.documentElement.classList.add('min');
 const main = document.querySelector('main'), art = document.querySelector('.art'), lift = document.querySelector('.lift'), foot = document.querySelector('footer'), drift = $('drift');
+const ski = $('ski'), boat = $('boat');
 const colors = ['#ff4d2e', '#ffc22e', '#ff8fb0', '#2cc4b2', '#fffaf0'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 let W = 0, H = 0, dh = 0, fy = 0;
@@ -296,7 +315,7 @@ let flakes = [];
 const lis = [...document.querySelectorAll('#cars li')];
 const cols = () => lis.filter(l => l.offsetTop === lis[0].offsetTop).length;
 const lane = () => Math.ceil(cols() / 2) / cols();
-let road = null;
+let road = null, skiW = 40, boatW = 0;
 const mix = (a, b, t) => a + (b - a) * t;
 const step = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -364,18 +383,22 @@ const draw = () => {
   const ys = p => y0 + (y1 - y0) * p;
   const swell = (k, s) => { let d = ''; for (let i = 0; i < w * L / 5200; i++) { const p = ((i * .618 + k * .37) % 1) * .92 + .06, x = c + near + ((i * .7548 + k * .21) % 1) * (w - c), q = at(p); if (x < q.x + q.hw * 2 + 24 || ys(p) < top(x) + h * .32) continue; const l = s * (.5 + p); d += `M${x} ${ys(p)}q${l * .25} ${-l * .16} ${l * .5} 0t${l * .5} 0`; } return d; };
   const sx = w / 2 + 245 * k;
-  let glow = '';
-  for (let i = 0; i < 15; i++) { const p = .13 + i * .06, yy = ys(p), q = at(Math.min(1, p)), l = (26 + 70 * Math.abs(Math.sin(i * 2.1 + .6))) * Math.min(1, .35 + w / 1700), x = sx + Math.sin(i * 1.7) * 9; if (yy < top(sx) + h * .34 || x - l / 2 < q.x + q.hw * 1.7 + 8 || yy > L) continue; glow += `<path d="M${x - l / 2} ${yy}h${l}" stroke-width="${2 + p * 3.5}" opacity="${(.9 - p * .5).toFixed(2)}"/>`; }
+  const glow = ['', ''];
+  for (let i = 0; i < 15; i++) { const p = .13 + i * .06, yy = ys(p), q = at(Math.min(1, p)), l = (26 + 70 * Math.abs(Math.sin(i * 2.1 + .6))) * Math.min(1, .35 + w / 1700), x = sx + Math.sin(i * 1.7) * 9; if (yy < top(sx) + h * .34 || x - l / 2 < q.x + q.hw * 1.7 + 8 || yy > L) continue; glow[i % 2] += `<path d="M${x - l / 2} ${yy}h${l}" stroke-width="${2 + p * 3.5}" opacity="${(.9 - p * .5).toFixed(2)}"/>`; }
   let copse = '';
   for (let i = 0; i < w / 34; i++) { const p = .1 + ((i * .618) % 1) * .84, q = at(p), x = ((i * .7548 + .1) % 1) * c, s = 12 + p * 30, b = ys(p); if (x > q.x - q.hw - s * .6 - 8 || b < top(x) + 12) continue; copse += i % 3 ? palm(x, b, s * 1.35, i % 2 ? 1 : -1) : bush(x, b, s * .4); }
-  if (glow.split('<path').length < 4) glow = '';
+  if ((glow[0] + glow[1]).split('<path').length < 4) glow[0] = glow[1] = '';
   const land = $('land');
   land.setAttribute('viewBox', `0 0 ${w} ${L}`); land.style.width = w + 'px'; land.style.height = L + 'px'; land.style.top = 0;
-  land.innerHTML = `<defs><linearGradient id="deep" x2="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient><clipPath id="wet"><path d="${coast(0, 0)}"/></clipPath></defs>
+  land.innerHTML = `<defs><linearGradient id="deep" x2="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
     <path fill="var(--pine)" d="${copse}"/><path fill="var(--sand)" d="${coast(-near * .3 - 1, -2.5)}"/><path fill="url(#deep)" d="${coast(0, 0)}"/>
-    <g clip-path="url(#wet)" fill="none" stroke-linecap="round"><path class="foam" stroke="var(--foam)" stroke-width="${2 + near * .07}" d="${coast(3, 2)}"/>
-    <path class="w" stroke="var(--foam)" stroke-width="1.8" opacity=".55" d="${swell(1, 22)}"/><path class="w w2" stroke="var(--foam)" stroke-width="1.8" opacity=".4" d="${swell(2, 30)}"/><g class="glint" stroke="var(--glint)">${glow}</g></g>
     <path fill="var(--bank)" d="${ribbon(1.17)}"/><path fill="var(--road)" d="${ribbon(1)}"/><path fill="#ffc22e" d="${dash}"/>`;
+  const layer = (id, s) => { const e = $(id); e.setAttribute('viewBox', `0 0 ${w} ${L}`); e.style.width = w + 'px'; e.style.height = L + 'px'; e.innerHTML = s; };
+  layer('foam', `<path stroke-width="${2 + near * .07}" d="${coast(3, 2)}"/>`);
+  layer('wave1', `<path stroke-width="1.8" opacity=".55" d="${swell(1, 22)}"/>`);
+  layer('wave2', `<path stroke-width="1.8" opacity=".4" d="${swell(2, 30)}"/>`);
+  layer('glint1', glow[0]); layer('glint2', glow[1]);
+  skiW = ski.clientWidth; boatW = 0;
   road = {cell, gap, at, near, top, c, w, L, sea: shore(w * .85) - 5, size: Math.max(26, Math.min(58, w * .042))};
   const lh = $('light'), lw = Math.min(62, gap * .56), show = gap > 46 && c + cell < w - lw;
   lh.style.display = show ? '' : 'none'; lh.style.width = lw + 'px';
@@ -385,10 +408,10 @@ const draw = () => {
   fl.style.display = show && n0 > 4 ? '' : 'none'; fl.style.width = Math.min(58, gap * .5) + 'px';
   fl.style.left = c + cell * 2 + 'px'; fl.style.top = (rows[0][0] + rows[0][1]) / 2 - Math.tan(.05236) * cell * 2 + 22 + 'px';
 
-  const q = Math.min(devicePixelRatio || 1, 2);
+  const q = still ? 1 : Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
   cv.width = W * q; cv.height = H * q; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(q, 0, 0, q, 0, 0);
-  const n = Math.min(46, Math.round(W * H / 22000));
+  const n = still ? 0 : Math.round(Math.min(46, Math.round(W * H / 22000)) * (touch ? .75 : 1));
   flakes = Array.from({length: n}, () => { const z = Math.random(); return {x: rnd(0, W), y: rnd(0, H), r: 1 + z * 2.6, v: 18 + z * 42, p: rnd(0, 6), a: .45 + z * .5}; });
 };
 const ro = new ResizeObserver(draw);
@@ -413,16 +436,15 @@ const spot = (x, y) => { const b = main.getBoundingClientRect(); return [x - b.l
 const burst = (cx, cy, n, cols, pow) => {
   if (still) return;
   const [x, y] = spot(cx, cy);
-  for (let i = 0; i < n && bits.length < 360; i++) { const t = rnd(0, 6.283), s = rnd(.25, 1) * pow; bits.push({x, y, vx: Math.cos(t) * s, vy: Math.sin(t) * s - pow * .55, r: rnd(2, 5), c: cols[i % cols.length], l: rnd(.7, 1.5), s: rnd(-9, 9), t}); }
+  for (let i = 0; i < n && bits.length < (touch ? 220 : 360); i++) { const t = rnd(0, 6.283), s = rnd(.25, 1) * pow; bits.push({x, y, vx: Math.cos(t) * s, vy: Math.sin(t) * s - pow * .55, r: rnd(2, 5), c: cols[i % cols.length], l: rnd(.7, 1.5), s: rnd(-9, 9), t}); }
 };
 const white = ['#ff8fb0', '#fffaf0', '#ffc22e'], sand = ['#ffe9b8', '#f5c573'], water = ['#bfeaf5', '#fff'], drops = [...sand, '#fff', '#bfeaf5', '#8fd8ea', '#bcd9ee'];
 
 /* yeti */
 const yeti = $('yeti');
 let hide;
-const wave = (ms = 4600) => { yeti.classList.add('out'); clearTimeout(hide); hide = setTimeout(() => yeti.classList.remove('out'), ms); };
-if (still) yeti.classList.add('out');
-else { const again = () => { if (!document.hidden) wave(); setTimeout(again, rnd(13000, 21000)); }; setTimeout(again, 2300); }
+const wave = (ms = 4600) => { yeti.classList.add('out'); clearTimeout(hide); hide = setTimeout(() => still || yeti.classList.remove('out'), ms); };
+if (!still) { const again = () => { if (still) return; if (!document.hidden) wave(); setTimeout(again, rnd(13000, 21000)); }; setTimeout(again, 2300); }
 $('peak').onclick = e => { if (!still) wave(); burst(e.clientX, e.clientY, 34, white, 240); };
 
 /* day and night */
@@ -466,10 +488,9 @@ addEventListener('pointermove', e => {
 }, {passive: true});
 
 /* skier */
-const ski = $('ski');
 const man = {x: -60, d: 1, z: 0, vz: 0, spin: 0, w: 0, wait: 1.6, up: false};
 const place = () => {
-  const g = fy + snowY(man.x), a = Math.atan2(snowY(man.x + 5) - snowY(man.x - 5), 10) * 57.3, sw = ski.clientWidth;
+  const g = fy + snowY(man.x), a = Math.atan2(snowY(man.x + 5) - snowY(man.x - 5), 10) * 57.3, sw = skiW;
   ski.style.transform = `translate(${man.x - sw / 2}px,${g - foot.offsetTop - man.z - sw * .95}px) rotate(${(man.z > 1 ? a * .4 : a) + man.spin}deg) scaleX(${man.d})`;
 };
 const jump = (v, turns) => { v *= Math.min(1, .62 + W / 2600); man.vz = v; man.z = 1; man.spin = 0; man.w = turns * 360 * man.d / (2 * v / 430); };
@@ -493,7 +514,7 @@ const ride = dt => {
 };
 
 /* camper van on the road */
-const van = $('van'), boat = $('boat'), dol = $('dol');
+const van = $('van'), dol = $('dol');
 const trip = {t: .02, d: 1, wait: .6};
 const drive = dt => {
   if (!road) return;
@@ -501,11 +522,11 @@ const drive = dt => {
   else { trip.t += dt * trip.d * (.055 + .075 * trip.t); if (trip.t > 1.12 || trip.t < .012) { trip.d *= -1; trip.t = trip.d > 0 ? .013 : 1.115; trip.wait = rnd(1.2, 3.2); } }
   const t = Math.min(1, trip.t), p = road.at(t), a = road.at(Math.max(0, t - .012)), b = road.at(Math.min(1, t + .012)), over = Math.max(0, trip.t - 1) * road.L * 1.1;
   const size = p.hw * 1.5, lean = Math.max(-13, Math.min(13, (b.x - a.x) / Math.max(1, b.y - a.y) * -7 * trip.d));
-  van.style.width = '40px';
   van.style.opacity = Math.min(1, trip.t * 18);
   van.classList.toggle('away', trip.d < 0);
   van.style.transform = `translate(${p.x + p.hw * .2 * trip.d - 20}px,${p.y + over - 42}px) scale(${size / 40}) rotate(${lean}deg)`;
 };
+van.style.width = '40px';
 van.style.transformOrigin = '50% 95%';
 van.onclick = e => { van.classList.add('beep'); setTimeout(() => van.classList.remove('beep'), 1100); burst(e.clientX, e.clientY, 14, colors, 150); };
 
@@ -517,7 +538,7 @@ const sail = dt => {
   if (trek.x === null || trek.x > hi + 5) trek.x = mix(lo, hi, .62);
   trek.x += trek.d * dt * (9 + road.w * .009);
   if (trek.x < lo) { trek.x = lo; trek.d = 1; } else if (trek.x > hi) { trek.x = hi; trek.d = -1; }
-  boat.style.width = s + 'px';
+  if (boatW !== s) boat.style.width = (boatW = s) + 'px';
   boat.style.transform = `translate(${trek.x - s / 2}px,${road.sea - s * .94}px) scaleX(${trek.d})`;
 };
 boat.onclick = e => burst(e.clientX, e.clientY, 22, ['#8fd8ea', '#fff'], 220);
@@ -537,7 +558,7 @@ const splash = x => { const b = lift.getBoundingClientRect(); burst(b.left + x, 
 
 /* beach toys */
 $('ball').onclick = () => { const b = $('ball'); b.classList.remove('hop'); b.getBoundingClientRect(); b.classList.add('hop'); };
-if (!still) setInterval(() => document.hidden || $('ball').onclick(), 9000);
+setInterval(() => document.hidden || still || $('ball').onclick(), 9000);
 $('flam').onclick = e => burst(e.clientX, e.clientY, 22, water, 200);
 
 /* fireworks */
@@ -554,8 +575,29 @@ const party = dt => {
   fuse = rnd(.6, 1.7);
 };
 
-let then = 0;
+/* freeze into the still poster */
+const freeze = () => {
+  still = true;
+  document.documentElement.classList.add('min');
+  bits = []; main.classList.remove('setting'); yeti.classList.add('out');
+  draw();
+  man.x = W * .3; man.d = 1; man.z = man.spin = 0; place();
+  trip.wait = 0; trip.d = 1; trip.t = .66; trek.x = null; drive(0); sail(0);
+};
+/* watch the real frame rate: if it cannot hold about 28 a second, freeze for this visit */
+let seen = 0, slow = 0, from = 0, then = 0;
+const watch = gap => {
+  if (gap > 500) { seen = slow = 0; return; }
+  if (++seen <= 60) return;
+  slow += gap;
+  if (seen < 130) return;
+  const avg = slow / 70; seen = slow = 0;
+  if (avg > 36) { try { sessionStorage.setItem('still', 1); } catch {} freeze(); }
+};
 const tick = now => {
+  if (from) watch(now - from);
+  from = now;
+  if (still) return;
   const dt = Math.min(.05, (now - then) / 1000 || 0); then = now;
   if (Math.abs(mx - px) + Math.abs(my - py) > .002) { px += (mx - px) * .06; py += (my - py) * .06; art.style.setProperty('--px', px.toFixed(3)); art.style.setProperty('--py', py.toFixed(3)); }
   wind *= 1 - dt * 1.3;
@@ -588,7 +630,7 @@ const tick = now => {
   requestAnimationFrame(tick);
 };
 draw();
-if (still) { man.x = W * .3; place(); trip.wait = 0; trip.t = .66; drive(0); sail(0); } else requestAnimationFrame(tick);
+if (still) freeze(); else requestAnimationFrame(tick);
 }
 </script>
 </body>
