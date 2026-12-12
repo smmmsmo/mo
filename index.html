@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mo on socials</title>
-<meta name="claude:search" content="A one-screen personal link page for Mo, with the handle @smmmsmo. Visitors tap a cable car to open a social profile, or copy the handle. Styled as an animated alpine poster: a snowy ridge forms the M, the sun forms the o, with falling snow, a skier, a hot air balloon and a shy yeti. Tapping the sun switches day to night. Also known as a link in bio page or contact page.">
+<meta name="claude:search" content="A one-screen personal link page for Mo, with the handle @smmmsmo. Visitors tap a cable car to open a social profile, or copy the handle. Styled as an animated alpine poster: a snowy ridge forms the M, the sun forms the o, with falling snow, a skier, a hot air balloon, a shy yeti, and a camper van on a winding road beside the sea. Tapping the sun switches day to night. Also known as a link in bio page or contact page.">
 <meta name="description" content="Find Mo on socials at @smmmsmo.">
 <meta property="og:title" content="Mo">
 <meta property="og:description" content="Find me on socials at @smmmsmo.">
@@ -22,12 +22,13 @@
 --slope:light-dark(#1b3a6e,#120f38);--pine:light-dark(#122a54,#0b0927);
 --cloud:light-dark(#ffffffd9,#9a64a899);--star:light-dark(transparent,#fff);
 --base:light-dark(#fffaf0,#d9d6ff);--ink:#14234a;--wire:light-dark(#fffaf0,#b9b3f0);--pane:light-dark(#fffaf0,#ffe9a8);
---crater:light-dark(#ff4d2e,#e8d59c);--aura:light-dark(#4dffc300,#5dffcf85);--aurb:light-dark(#ff8fd000,#c07bff80);--bird:light-dark(#1c2f66,#0b0927);--glow:light-dark(#ffe9a800,#ffd76ab3);--win:light-dark(#bfe6ee,#ffd76a);--smoke:light-dark(#ffffffb3,#b9a5d880)}
+--crater:light-dark(#ff4d2e,#e8d59c);--aura:light-dark(#4dffc300,#5dffcf85);--aurb:light-dark(#ff8fd000,#c07bff80);--bird:light-dark(#1c2f66,#0b0927);--glow:light-dark(#ffe9a800,#ffd76ab3);--win:light-dark(#bfe6ee,#ffd76a);--smoke:light-dark(#ffffffb3,#b9a5d880);
+--sea1:light-dark(#43b4cf,#39419a);--sea2:light-dark(#126a99,#17184f);--road:light-dark(#5a6383,#3b3768);--bank:light-dark(#fffaf0,#aaa3e0);--sand:light-dark(#f3dba6,#6d5f9c);--foam:light-dark(#ffffffcc,#b9b3f0b3);--glint:light-dark(#ffb061,#fff3cf);--beam:light-dark(#ffe9a800,#ffe9a88c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--slope);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{min-height:100%;display:grid;grid-template-rows:minmax(clamp(170px,30svh,270px),1fr) auto auto;overflow:hidden}
+main{min-height:100%;display:grid;grid-template-rows:minmax(clamp(168px,28svh,270px),1fr) auto auto;overflow:hidden}
 svg{display:block}
 
 .art{position:relative;background:linear-gradient(var(--sky1),var(--sky2))}
@@ -81,6 +82,19 @@ li:nth-child(4n+2) .car{--b:#ffc22e;--d:#e39a10}li:nth-child(4n+3) .car{--b:#ff8
 .car:hover .pane svg,.car:focus-visible .pane svg{scale:1.18}
 :focus-visible{outline:4px solid #ffc22e;outline-offset:4px}
 
+#land{position:absolute;left:0;overflow:visible;pointer-events:none}
+#land .w{animation:lap 4.5s ease-in-out infinite alternate}#land .w2{animation-duration:6s;animation-direction:alternate-reverse}
+#land .foam{animation:foam 3.2s ease-in-out infinite alternate}
+#land .glint{transition:opacity .45s}.setting #land .glint{opacity:0}#land .glint path:nth-child(2n){animation:lap 2.4s ease-in-out infinite alternate}#land .glint path:nth-child(2n+1){animation:lap 3.1s ease-in-out infinite alternate-reverse}
+.go{position:absolute;left:0;top:0;overflow:visible;will-change:transform;cursor:pointer}
+#van .back,#van.away .front{display:none}#van.away .back{display:inline}
+#van .hop{transition:transform .18s}#van.beep .hop{transform:translateY(-7px) rotate(-5deg)}
+#van .toot{opacity:0;transition:opacity .2s}#van.beep .toot{opacity:1}#van.beep{z-index:2}
+#boat .rock{transform-origin:0 0;animation:rock 3s ease-in-out infinite alternate}
+#dol{visibility:hidden;pointer-events:none}
+#light{position:absolute;overflow:visible;transform:translate(-50%,-100%);pointer-events:none}
+#light .ray{transform-origin:30px 17px;animation:sweep 7s ease-in-out infinite alternate}
+ul{pointer-events:none}.car{pointer-events:auto}.edge{pointer-events:none}
 #hut{position:absolute;width:clamp(44px,5.4vw,78px);overflow:visible;transform:translate(-50%,-97%);pointer-events:none}
 #hut .puff{transform-box:fill-box;transform-origin:center;opacity:0;animation:puff 5s linear infinite}#hut .puff:nth-child(2){animation-delay:1.7s}#hut .puff:nth-child(3){animation-delay:3.4s}
 .car{animation:ride 1.7s cubic-bezier(.16,.84,.3,1) backwards}
@@ -104,10 +118,14 @@ button{font:700 16px Figtree,system-ui,sans-serif;min-height:44px;min-width:124p
 button:hover{background:#25407f}
 footer p{margin:4px 0 0;text-wrap:balance}
 @media(max-width:800px){li{flex-basis:30%}.car{width:clamp(104px,18svh,144px)}.pane{height:clamp(48px,8.6svh,72px)}}
-@media(max-width:560px){.deco#man{right:5px;width:25px}.deco#trees{left:6px;width:46px}.car{width:28vw}.cab{padding:9px 6px 6px;border-radius:20px 20px 16px 16px}.pane{border-radius:12px 12px 6px 6px}.name{font-size:13px;padding:4px 0;margin-top:6px;border-radius:6px 6px 10px 10px}}
+@media(max-width:560px){.deco#man{right:5px;width:25px}.deco#trees{left:6px;width:46px}.car{width:26vw}.cab{padding:9px 6px 6px;border-radius:20px 20px 16px 16px}.pane{border-radius:12px 12px 6px 6px}.name{font-size:13px;padding:4px 0;margin-top:6px;border-radius:6px 6px 10px 10px}}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 @keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(36px)}}
 @keyframes turn{to{transform:rotate(360deg)}}
+@keyframes lap{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@keyframes foam{from{transform:translateX(0);opacity:.95}to{transform:translateX(5px);opacity:.35}}
+@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(1.5px)}}
+@keyframes sweep{from{transform:scaleX(1) rotate(-5deg)}to{transform:scaleX(-1) rotate(-5deg)}}
 @keyframes veil{from{transform:scaleY(.72) skewX(-9deg);opacity:.55}to{transform:scaleY(1.08) skewX(9deg);opacity:1}}
 @keyframes wink{from{opacity:.15}to{opacity:1}}
 @keyframes shoot{0%{transform:translateX(0);opacity:0}1%{opacity:1}6%{transform:translateX(-420px);opacity:0}100%{transform:translateX(-420px);opacity:0}}
@@ -177,6 +195,25 @@ footer p{margin:4px 0 0;text-wrap:balance}
 
 <nav class="lift" aria-label="Social profiles">
   <svg class="edge" id="pines" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg id="land" aria-hidden="true"></svg>
+  <svg id="light" viewBox="0 0 60 104" aria-hidden="true">
+    <defs><linearGradient id="ray"><stop stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></linearGradient></defs><g class="ray"><path fill="url(#ray)" d="M30 17L250-16V50Z"/></g>
+    <path fill="#14234a" opacity=".85" d="M2 100q4-13 16-12 5-7 14-4 10-4 14 5 11 0 12 11-14 5-28 5t-28-5Z"/>
+    <path fill="#fffaf0" d="M21 27h18l5 62H16Z"/><path fill="#ff4d2e" d="M20 38h20l1 13H19ZM18 64h24l1 13H17Z"/><path fill="#14234a" opacity=".13" d="M33 27h6l5 62H35Z"/>
+    <path fill="#14234a" d="M17 24h26v4H17Z"/><path fill="var(--pane)" d="M22 11h16v13H22Z"/><path fill="none" stroke="#14234a" stroke-width="1.6" d="M22 11h16v13H22ZM30 11v13"/><path fill="#ff4d2e" d="M19 12Q30-4 41 12Z"/><circle cx="30" cy="2" r="2" fill="#14234a"/></svg>
+  <svg class="go" id="dol" viewBox="-32 -22 64 44" aria-hidden="true">
+    <path fill="#5d7fb8" d="M-22 7L-33 2q4 7 1 15l13-6ZM-2-9q-3-11-11-11 4 6 2 14Z"/><path fill="#7fa3d6" d="M-25 9C-16-11 6-17 20-4q5 1 10 5 0 3-5 3l-7 2C5 2-9 2-18 11Z"/><path fill="#eaf4ff" d="M18 6Q4 1-8 4 6-1 20 1Z"/><circle cx="17" cy="-1" r="1.500" fill="#14234a"/></svg>
+  <svg class="go" id="boat" viewBox="-30 -52 60 60" aria-hidden="true"><g class="rock">
+    <path stroke="#6d3822" stroke-width="2.500" d="M0-4V-50"/><path fill="#fffaf0" d="M3-48Q25-28 23-9H3Z"/><path fill="#ffc22e" d="M3-22H22q1 6 1 13H3Z"/><path fill="#ff8fb0" d="M-3-42V-9H-19Q-16-28-3-42Z"/>
+    <path fill="#ff4d2e" d="M0-51l11 3-11 4Z"/><path fill="#a35a38" d="M-25-5H27Q23 7 14 7H-14Q-22 6-25-5Z"/><path fill="#fffaf0" d="M-25-5H27l-1.500 4H-23.500Z"/></g></svg>
+  <svg class="go" id="van" viewBox="-20 -42 40 44" aria-hidden="true"><g class="hop">
+    <defs><linearGradient id="lamps" x2="0" y2="1"><stop stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></linearGradient></defs><g class="front"><path fill="url(#lamps)" d="M-14-10L-30 30H30L14-10Z"/></g>
+    <path fill="#14234a" d="M-15-7h7v8h-7ZM8-7h7v8H8Z"/><path fill="#ff8fb0" d="M-15-38q15-5 30 0-15 5-30 0Z"/><path fill="#14234a" d="M-11-36h2v3h-2ZM9-36h2v3H9Z"/>
+    <path fill="#fffaf0" d="M-17-16V-26q1-8 9-8H8q8 0 9 8v10Z"/><path fill="#ff4d2e" d="M-17-17H17V-6q0 2-2 2H-15q-2 0-2-2Z"/>
+    <g class="front"><path fill="#ff4d2e" d="M-17-18Q0-6 17-18V-15H-17Z"/><path fill="#274b7a" d="M-13-20v-6q1-4 5-4h7v10ZM13-20v-6q-1-4-5-4H1v10Z"/><path fill="#fff" opacity=".35" d="M-11-21l4-8h3l-4 8Z"/><circle cx="-11" cy="-10" r="3.600" fill="#fff3b8"/><circle cx="11" cy="-10" r="3.600" fill="#fff3b8"/></g>
+    <g class="back"><path fill="#274b7a" d="M-11-20v-6q0-4 4-4H7q4 0 4 4v6Z"/><path fill="#ffc22e" d="M-16-14h4v6h-4ZM12-14h4v6h-4Z"/><path fill="#8f1508" d="M-16-11h4v3h-4ZM12-11h4v3h-4Z"/></g>
+    <path fill="#fffaf0" d="M-6.500-12h13v7h-13Z"/><text y="-6.300" text-anchor="middle" font-size="6.500" font-weight="700" font-family="Figtree,sans-serif" fill="#14234a">MO</text><path fill="#d9d4c5" d="M-18-5H18v2.500H-18Z"/></g>
+    <g class="toot"><path fill="#fffaf0" d="M8-62h30q5 0 5 5v9q0 5-5 5H20l-7 6v-6H8q-5 0-5-5v-9q0-5 5-5Z"/><text x="23" y="-48.500" text-anchor="middle" font-size="11" font-weight="700" font-family="Figtree,sans-serif" fill="#14234a">beep</text></g></svg>
   <svg id="hut" viewBox="0 0 90 70" aria-hidden="true">
     <g fill="var(--smoke)"><circle class="puff" cx="66" cy="4" r="7"/><circle class="puff" cx="66" cy="4" r="7"/><circle class="puff" cx="66" cy="4" r="7"/></g>
     <circle cx="33" cy="52" r="56" fill="url(#lamp)"/>
@@ -250,6 +287,14 @@ let W = 0, H = 0, dh = 0, fy = 0;
 const snowY = x => dh * (.38 - .28 * Math.cos((x / W - .17) / .68 * 6.283));
 const cv = $('snow'), ctx = cv.getContext('2d');
 let flakes = [];
+/* how many cable cars share the first wire, and which gap the road runs through */
+const lis = [...document.querySelectorAll('#cars li')];
+const cols = () => lis.filter(l => l.offsetTop === lis[0].offsetTop).length;
+const lane = () => Math.ceil(cols() / 2) / cols();
+let road = null;
+const mix = (a, b, t) => a + (b - a) * t;
+const step = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+
 const pines = $('pines');
 const draw = () => {
   const w = pines.clientWidth, h = pines.clientHeight;
@@ -259,6 +304,7 @@ const draw = () => {
   for (let x = 0; x <= w + 12; x += 12) d += `L${x} ${y(x)}`;
   let t = '';
   for (let i = 0, x = 4; x < w; i++, x += h * (.22 + (i * 7 % 5) * .07)) {
+    if (Math.abs(x - lane() * w) < h * .2) continue;
     const mid = Math.abs(x / w - .5) < .2;
     const s = h * (mid ? .34 : .62) * (.8 + (i * 5 % 4) * .12), b = Math.min(y(x) + 4, h - 2);
     for (const [k, r] of [[1, .2], [.72, .27], [.42, .34]]) t += `M${x} ${b - s * k}l${s * r} ${s * .46}h${-2 * s * r}Z`;
@@ -278,6 +324,50 @@ const draw = () => {
   const mo = $('mo'), k = Math.min(mo.clientWidth / 1000, mo.clientHeight / 480);
   art.style.setProperty('--sx', w / 2 + 245 * k + 'px');
   art.style.setProperty('--sy', art.clientHeight + 14 - 265 * k + 'px');
+
+  /* road and sea, in the lift's own pixels */
+  const L = lift.clientHeight, n0 = cols(), c = lane() * w, top = x => y(x) - h + 3, shore = x => fy + snowY(x) - lift.offsetTop;
+  const cell = w / n0, gap = cell - lis[0].firstChild.offsetWidth, ul = $('cars'), tilt = -(c - w / 2) * Math.tan(.05236);
+  const rows = [...new Set(lis.map(l => l.offsetTop))].map(t => { const a = ul.offsetTop + t + tilt; return [a + 22, a + lis[0].offsetHeight - 8]; });
+  const y0 = top(c), y1 = shore(c) + 14, near = Math.max(13, Math.min(40, w * .026)), wide = Math.min(cell * .42, 105);
+  const at = t => {
+    const yy = mix(y0, y1, t);
+    let tight = 0;
+    for (const [a, b] of rows) tight = Math.max(tight, step(a - 34, a + 4, yy) * (1 - step(b - 4, b + 30, yy)));
+    let hw = 2.5 + (near - 2.5) * Math.pow(t, 1.15);
+    hw = mix(hw, Math.min(hw, Math.max(6, gap / 2 - 2)), tight);
+    const amp = mix(wide * (.45 + .4 * t), Math.max(0, gap / 2 - hw - 3), tight);
+    return {x: c + amp * Math.sin(6.283 * 2.15 * Math.pow(t, .72)), y: yy, hw};
+  };
+  const pts = Array.from({length: 121}, (_, i) => at(i / 120));
+  const ribbon = k => 'M' + pts.map(p => `${p.x - p.hw * k - (k > 1 ? 1.5 : 0)} ${p.y}`).join('L') + 'L' + pts.slice().reverse().map(p => `${p.x + p.hw * k + (k > 1 ? 1.5 : 0)} ${p.y}`).join('L') + 'Z';
+  let dash = '';
+  for (let u = .03; u < 1;) { const v = u + .012 + u * .022, a = at(u), b = at(Math.min(1, v)); dash += `M${a.x - a.hw * .07} ${a.y}L${a.x + a.hw * .07} ${a.y}L${b.x + b.hw * .07} ${b.y}L${b.x - b.hw * .07} ${b.y}Z`; u = v + .014 + u * .026; }
+  const coast = (pad, dy) => {
+    const side = pts.slice(8).map((p, i) => `${p.x + p.hw * 1.2 + pad + 3 + p.hw * .5 + Math.sin(i * .21) * p.hw * .3} ${p.y}`);
+    const p8 = pts[8], far = [];
+    for (let x = w + 20; x > p8.x + 20; x -= 20) far.push(`${x} ${Math.max(top(x) + h * .24 + Math.sin(x * .021) * 2.5 + dy, p8.y - 2 + dy)}`);
+    return `M${side.join('L')}L${w + 20} ${L + 4}L${far.join('L')}Z`;
+  };
+  const ys = p => y0 + (y1 - y0) * p;
+  const swell = (k, s) => { let d = ''; for (let i = 0; i < w * L / 5200; i++) { const p = ((i * .618 + k * .37) % 1) * .92 + .06, x = c + near + ((i * .7548 + k * .21) % 1) * (w - c), q = at(p); if (x < q.x + q.hw * 2 + 24 || ys(p) < top(x) + h * .32) continue; const l = s * (.5 + p); d += `M${x} ${ys(p)}q${l * .25} ${-l * .16} ${l * .5} 0t${l * .5} 0`; } return d; };
+  const sx = w / 2 + 245 * k;
+  let glow = '';
+  for (let i = 0; i < 15; i++) { const p = .13 + i * .06, yy = ys(p), q = at(Math.min(1, p)), l = (26 + 70 * Math.abs(Math.sin(i * 2.1 + .6))) * Math.min(1, .35 + w / 1700), x = sx + Math.sin(i * 1.7) * 9; if (yy < top(sx) + h * .34 || x - l / 2 < q.x + q.hw * 1.7 + 8 || yy > L) continue; glow += `<path d="M${x - l / 2} ${yy}h${l}" stroke-width="${2 + p * 3.5}" opacity="${(.9 - p * .5).toFixed(2)}"/>`; }
+  let copse = '';
+  for (let i = 0; i < w / 34; i++) { const p = .1 + ((i * .618) % 1) * .84, q = at(p), x = ((i * .7548 + .1) % 1) * c, s = 12 + p * 30, b = ys(p); if (x > q.x - q.hw - s * .6 - 8 || b < top(x) + 12) continue; for (const [a, e] of [[1, .2], [.72, .27], [.42, .34]]) copse += `M${x} ${b - s * a}l${s * e} ${s * .46}h${-2 * s * e}Z`; }
+  if (glow.split('<path').length < 4) glow = '';
+  const land = $('land');
+  land.setAttribute('viewBox', `0 0 ${w} ${L}`); land.style.width = w + 'px'; land.style.height = L + 'px'; land.style.top = 0;
+  land.innerHTML = `<defs><linearGradient id="deep" x2="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient><clipPath id="wet"><path d="${coast(0, 0)}"/></clipPath></defs>
+    <path fill="var(--pine)" d="${copse}"/><path fill="var(--sand)" d="${coast(-near * .3 - 1, -2.5)}"/><path fill="url(#deep)" d="${coast(0, 0)}"/>
+    <g clip-path="url(#wet)" fill="none" stroke-linecap="round"><path class="foam" stroke="var(--foam)" stroke-width="${2 + near * .07}" d="${coast(3, 2)}"/>
+    <path class="w" stroke="var(--foam)" stroke-width="1.8" opacity=".55" d="${swell(1, 22)}"/><path class="w w2" stroke="var(--foam)" stroke-width="1.8" opacity=".4" d="${swell(2, 30)}"/><g class="glint" stroke="var(--glint)">${glow}</g></g>
+    <path fill="var(--bank)" d="${ribbon(1.17)}"/><path fill="var(--road)" d="${ribbon(1)}"/><path fill="#ffc22e" d="${dash}"/>`;
+  road = {cell, gap, at, near, top, c, w, L, sea: shore(w * .85) - 5, size: Math.max(26, Math.min(58, w * .042))};
+  const lh = $('light'), lw = Math.min(62, gap * .56), show = gap > 46 && c + cell < w - lw;
+  lh.style.display = show ? '' : 'none'; lh.style.width = lw + 'px';
+  lh.style.left = c + cell + 'px'; lh.style.top = rows[0][1] - Math.tan(.05236) * cell + 8 + 'px';
 
   const q = Math.min(devicePixelRatio || 1, 2);
   cv.width = W * q; cv.height = H * q; cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -309,7 +399,7 @@ const burst = (cx, cy, n, cols, pow) => {
   const [x, y] = spot(cx, cy);
   for (let i = 0; i < n && bits.length < 360; i++) { const t = rnd(0, 6.283), s = rnd(.25, 1) * pow; bits.push({x, y, vx: Math.cos(t) * s, vy: Math.sin(t) * s - pow * .55, r: rnd(2, 5), c: cols[i % cols.length], l: rnd(.7, 1.5), s: rnd(-9, 9), t}); }
 };
-const white = ['#fff', '#eaf6ff'];
+const white = ['#fff', '#eaf6ff'], drops = [...white, '#bfeaf5', '#8fd8ea', '#bcd9ee'];
 
 /* yeti */
 const yeti = $('yeti');
@@ -321,7 +411,7 @@ $('peak').onclick = e => { if (!still) wave(); burst(e.clientX, e.clientY, 34, w
 
 /* day and night */
 const root = document.documentElement;
-const shades = ['sky1', 'sky2', 'far', 'mid', 'rock', 'rock2', 'snow', 'shade', 'ring', 'core', 'ray', 'slope', 'pine', 'cloud', 'star', 'base', 'wire', 'pane', 'crater', 'aura', 'aurb', 'bird', 'glow', 'win', 'smoke'];
+const shades = ['sky1', 'sky2', 'far', 'mid', 'rock', 'rock2', 'snow', 'shade', 'ring', 'core', 'ray', 'slope', 'pine', 'cloud', 'star', 'base', 'wire', 'pane', 'crater', 'aura', 'aurb', 'bird', 'glow', 'win', 'smoke', 'sea1', 'sea2', 'road', 'bank', 'sand', 'foam', 'glint', 'beam'];
 try { for (const s of shades) CSS.registerProperty({name: '--' + s, syntax: '<color>', inherits: true, initialValue: 'transparent'}); } catch {}
 let busy = false;
 const flip = () => {
@@ -344,7 +434,7 @@ $('man').onclick = e => { const m = $('man'); m.classList.add('hi'); setTimeout(
 for (const c of document.querySelectorAll('.car')) c.onpointerenter = e => { if (e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); for (const k of [.3, .5, .7]) burst(b.left + b.width * k, b.top + b.height * .25, 5, white, 110); };
 
 /* throw a snowball anywhere else */
-main.addEventListener('pointerdown', e => { if (!e.target.closest('a,button,#sun,#peak,#balloon,#man,#ski,.hand')) burst(e.clientX, e.clientY, 16, white, 170); });
+main.addEventListener('pointerdown', e => { if (!e.target.closest('a,button,#sun,#peak,#balloon,#man,#ski,.go,.hand')) burst(e.clientX, e.clientY, 16, white, 170); });
 
 /* pointer: parallax, wind, yeti's eyes */
 let mx = 0, my = 0, px = 0, py = 0, wind = 0, last = null;
@@ -383,6 +473,49 @@ const ride = dt => {
   if (man.x > W + 60 || man.x < -60) { man.d = man.x > 0 ? -1 : 1; man.x = man.d > 0 ? -50 : W + 50; man.z = man.spin = 0; man.wait = rnd(2.5, 6); }
 };
 
+/* camper van on the road */
+const van = $('van'), boat = $('boat'), dol = $('dol');
+const trip = {t: .02, d: 1, wait: .6};
+const drive = dt => {
+  if (!road) return;
+  if (trip.wait > 0) trip.wait -= dt;
+  else { trip.t += dt * trip.d * (.055 + .075 * trip.t); if (trip.t > 1.12 || trip.t < .012) { trip.d *= -1; trip.t = trip.d > 0 ? .013 : 1.115; trip.wait = rnd(1.2, 3.2); } }
+  const t = Math.min(1, trip.t), p = road.at(t), a = road.at(Math.max(0, t - .012)), b = road.at(Math.min(1, t + .012)), over = Math.max(0, trip.t - 1) * road.L * 1.1;
+  const size = p.hw * 1.5, lean = Math.max(-13, Math.min(13, (b.x - a.x) / Math.max(1, b.y - a.y) * -7 * trip.d));
+  van.style.width = '40px';
+  van.style.opacity = Math.min(1, trip.t * 18);
+  van.classList.toggle('away', trip.d < 0);
+  van.style.transform = `translate(${p.x + p.hw * .2 * trip.d - 20}px,${p.y + over - 42}px) scale(${size / 40}) rotate(${lean}deg)`;
+};
+van.style.transformOrigin = '50% 95%';
+van.onclick = e => { van.classList.add('beep'); setTimeout(() => van.classList.remove('beep'), 1100); burst(e.clientX, e.clientY, 14, colors, 150); };
+
+/* sailboat and dolphin */
+const trek = {x: null, d: -1};
+const sail = dt => {
+  if (!road) return;
+  const s = road.size, l = road.at(.97), lo = l.x + l.hw * 2 + s * 1.1, hi = road.w + s;
+  if (trek.x === null || trek.x > hi + 5) trek.x = mix(lo, hi, .62);
+  trek.x += trek.d * dt * (9 + road.w * .009);
+  if (trek.x < lo) { trek.x = lo; trek.d = 1; } else if (trek.x > hi) { trek.x = hi; trek.d = -1; }
+  boat.style.width = s + 'px';
+  boat.style.transform = `translate(${trek.x - s / 2}px,${road.sea - s * .94}px) scaleX(${trek.d})`;
+};
+boat.onclick = e => burst(e.clientX, e.clientY, 22, ['#8fd8ea', '#fff'], 220);
+const leap = {t: 0, wait: 4.5, x: 0, d: 1};
+const swim = dt => {
+  if (!road) return;
+  if (leap.wait > 0) { leap.wait -= dt; if (leap.wait > 0) return; const l = road.at(.95), lo = l.x + l.hw * 2 + 50; leap.t = 0; leap.d = Math.random() < .5 ? -1 : 1; const s = road.size * .95, gaps = []; for (let x = road.c + road.cell; x < road.w - 40; x += road.cell) gaps.push(x);
+    leap.span = gaps.length ? Math.min(s * 1.9, road.gap * .8) : s * 1.2;
+    leap.x = (gaps.length ? gaps[Math.random() * gaps.length | 0] : rnd(lo, Math.max(lo + 1, road.w - 40))) - leap.d * leap.span / 2; splash(leap.x); }
+  leap.t += dt / 1.15;
+  const s = road.size * .95, span = leap.span, u = leap.t, x = leap.x + leap.d * span * u, z = Math.sin(u * 3.1416) * s * 1.15;
+  if (u >= 1) { dol.style.visibility = 'hidden'; splash(x); leap.wait = rnd(6, 12); return; }
+  dol.style.visibility = 'visible'; dol.style.width = s + 'px';
+  dol.style.transform = `translate(${x - s / 2}px,${road.sea - 4 - z - s * .34}px) scaleX(${leap.d}) rotate(${-48 + 96 * u}deg) scale(${Math.min(1, u * 7, (1 - u) * 7)})`;
+};
+const splash = x => { const b = lift.getBoundingClientRect(); burst(b.left + x, b.top + road.sea, 14, ['#bfeaf5', '#fff'], 150); };
+
 let then = 0;
 const tick = now => {
   const dt = Math.min(.05, (now - then) / 1000 || 0); then = now;
@@ -400,15 +533,15 @@ const tick = now => {
   for (const b of bits) {
     b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.t += b.s * dt;
     ctx.globalAlpha = Math.min(1, b.l * 2.5); ctx.fillStyle = b.c;
-    if (b.s && !white.includes(b.c)) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.t); ctx.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); ctx.restore(); }
+    if (b.s && !drops.includes(b.c)) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.t); ctx.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); ctx.restore(); }
     else { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill(); }
   }
   ctx.globalAlpha = 1;
-  ride(dt); place();
+  ride(dt); place(); drive(dt); sail(dt); swim(dt);
   requestAnimationFrame(tick);
 };
 draw();
-if (still) { man.x = W * .7; place(); } else requestAnimationFrame(tick);
+if (still) { man.x = W * .3; place(); trip.wait = 0; trip.t = .66; drive(0); sail(0); } else requestAnimationFrame(tick);
 }
 </script>
 </body>
