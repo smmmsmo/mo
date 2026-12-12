@@ -34,7 +34,7 @@ svg{display:block}
 .range{inset:auto 0 0;width:100%;height:62%}
 .stars{inset:0;width:100%;height:100%;fill:var(--star)}
 h1{position:absolute;inset:0;margin:0}
-.mo{left:50%;bottom:-14px;translate:-50%;width:min(94%,980px);height:calc(100% - 4px);overflow:visible}
+.mo{left:50%;bottom:-14px;translate:-50%;width:min(94%,980px);height:min(100% - 4px,40svh);overflow:visible}
 .cloud{fill:var(--cloud);width:clamp(90px,15vw,220px);animation:drift 26s ease-in-out infinite alternate}
 .c1{left:5%;top:14%}.c2{right:4%;top:44%;animation-duration:34s;animation-direction:alternate-reverse}
 .rays{transform-origin:745px 215px;animation:turn 120s linear infinite}
@@ -43,14 +43,14 @@ h1{position:absolute;inset:0;margin:0}
 .edge{position:absolute;left:0;bottom:calc(100% - 3px);width:100%;height:clamp(30px,min(6vw,8svh),78px);overflow:visible}
 ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:clamp(14px,3svh,26px);transform:skewY(-3deg)}
 li{flex:1 1 130px;display:flex;justify-content:center;border-top:4px solid var(--wire)}
-.car{--b:#ff4d2e;--d:#c9321a;position:relative;width:clamp(104px,min(13vw,18svh),164px);margin-top:-11px;color:var(--ink);text-decoration:none;transform:skewY(3deg);border-radius:24px}
+.car{--b:#ff4d2e;--d:#c9321a;position:relative;width:clamp(100px,min(11vw,15.5svh),140px);margin-top:-11px;color:var(--ink);text-decoration:none;transform:skewY(3deg);border-radius:24px}
 .car i{display:block;transform-origin:50% 6px;animation:sway 5s ease-in-out infinite alternate;font-style:normal}
 li:nth-child(even) i{animation-delay:-2.6s;animation-duration:6s}
-.arm{display:block;width:10px;height:clamp(24px,4.4svh,38px);margin:auto;background:var(--wire);border-radius:6px 6px 0 0;position:relative}
+.arm{display:block;width:10px;height:clamp(22px,4svh,34px);margin:auto;background:var(--wire);border-radius:6px 6px 0 0;position:relative}
 .arm::before{content:"";position:absolute;left:-12px;top:-2px;width:34px;height:15px;border-radius:8px;background:var(--wire);box-shadow:inset 0 -5px #0002}
 .cab{display:block;padding:12px 10px 10px;border-radius:26px 26px 20px 20px;background:linear-gradient(90deg,var(--b) 76%,var(--d) 76%);box-shadow:inset 0 7px #ffffff59,0 10px 0 -2px var(--pine);transition:translate .2s}
-.pane{display:grid;place-items:center;height:clamp(48px,min(8vw,9.4svh),88px);border-radius:16px 16px 8px 8px;background:linear-gradient(115deg,transparent 58%,#ffffff80 58% 70%,transparent 70%) var(--pane)}
-.pane svg{width:clamp(28px,min(4vw,4.8svh),44px);fill:var(--ink);transition:scale .2s}
+.pane{display:grid;place-items:center;height:clamp(46px,min(7vw,8.2svh),74px);border-radius:16px 16px 8px 8px;background:linear-gradient(115deg,transparent 58%,#ffffff80 58% 70%,transparent 70%) var(--pane)}
+.pane svg{width:clamp(28px,min(4vw,4.4svh),38px);fill:var(--ink);transition:scale .2s}
 .name{display:block;font-size:clamp(14px,1.2vw + 9px,16px);margin-top:8px;padding:5px 4px;text-align:center;font-weight:700;border-radius:8px 8px 13px 13px;background:#fffaf0}
 li:nth-child(4n+2) .car{--b:#ffc22e;--d:#e39a10}li:nth-child(4n+3) .car{--b:#ff8fb0;--d:#e0668c}li:nth-child(4n+4) .car{--b:#2cc4b2;--d:#159686}
 .car:hover .cab,.car:focus-visible .cab{translate:0 5px}
@@ -60,7 +60,7 @@ li:nth-child(4n+2) .car{--b:#ffc22e;--d:#e39a10}li:nth-child(4n+3) .car{--b:#ff8
 footer{position:relative;background:var(--base);padding:4px 16px clamp(12px,2.4svh,22px);text-align:center}
 footer .edge{height:clamp(22px,3.4vw,46px)}
 .hand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px}
-.hand b{font:400 clamp(32px,min(5vw,5.6svh),50px)/1.1 Righteous,Figtree,sans-serif;user-select:all}
+.hand b{font:400 clamp(30px,min(4vw,4.8svh),42px)/1.1 Righteous,Figtree,sans-serif;user-select:all}
 button{font:700 16px Figtree,system-ui,sans-serif;min-height:44px;min-width:124px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:#fffaf0;cursor:pointer}
 button:hover{background:#25407f}
 footer p{margin:4px 0 0;text-wrap:balance}
@@ -100,7 +100,7 @@ footer p{margin:4px 0 0;text-wrap:balance}
 <footer>
   <svg class="edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--base)" d="M0 26Q180-12 420 18T820 20Q1020-8 1200 24V46H0Z"/></svg>
   <div class="hand"><b id="handle">@smmmsmo</b><button id="copy" type="button">Copy handle</button></div>
-  <p id="note" role="status">On Instagram I'm @smmms_mo. Hop on and say hi.</p>
+  <p id="note" role="status">Pick a ride and come say hi.</p>
 </footer>
 </main>
 
